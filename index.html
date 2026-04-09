@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvis Sittel — Data Analyst Portfolio</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #f0e9d4;
+      --surface:   #e8e0c8;
+      --card:      #ede6d2;
+      --border:    #cfc8ae;
+      --accent:    #1a5230;
+      --accent2:   #133d23;
+      --text:      #0e1f14;
+      --muted:     #4e6657;
+      --tag-bg:    #d4e6da;
+      --tag-text:  #1a5230;
+      --radius:    12px;
+      --shadow:    0 4px 24px rgba(20,50,30,0.12);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 5%;
+      background: rgba(240,233,212,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: 0.9rem; color: var(--muted); font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    /* ── Sections ── */
+    section { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
+    /* ── Hero ── */
+    #hero {
+      min-height: 88vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 60px; padding-bottom: 60px;
+      max-width: 100%;
+      background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(26,82,48,0.06) 0%, transparent 70%);
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(26,82,48,0.09);
+      padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800; line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    h1 .name-accent { color: var(--accent); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted); max-width: 600px;
+      margin-bottom: 36px;
+    }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 26px; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 600;
+      transition: all 0.2s; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent); color: #ffffff;
+    }
+    .btn-primary:hover { background: #133d23; text-decoration: none; }
+    .btn-outline {
+      background: transparent; color: var(--accent);
+      border: 2.5px solid var(--accent);
+    }
+    .btn-outline:hover { background: rgba(26,82,48,0.08); color: var(--accent); text-decoration: none; }
+    /* ── Section headers ── */
+    .section-header { margin-bottom: 48px; }
+    .section-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--text);
+    }
+    h2 .line {
+      display: inline-block; width: 36px; height: 4px;
+      background: var(--accent); border-radius: 2px;
+      vertical-align: middle; margin-left: 12px;
+    }
+    .section-desc { color: var(--muted); margin-top: 10px; max-width: 560px; }
+    /* ── About ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 16px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 2rem; font-weight: 800; color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    /* ── Skills ── */
+    #skills { background: var(--surface); max-width: 100%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    #skills .inner { max-width: 1100px; margin: 0 auto; padding: 80px 5%; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .skill-group {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .skill-group:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(26,82,48,0.07);
+    }
+.skill-group h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.75rem; font-weight: 600;
+      background: var(--tag-bg); color: var(--tag-text);
+      padding: 3px 10px; border-radius: 20px;
+      border: 1px solid rgba(26,82,48,0.2);
+    }
+    /* ── Projects ── */
+    .projects-list { display: flex; flex-direction: column; gap: 36px; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 24px; align-items: start;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      border-color: rgba(79,142,247,0.5);
+      box-shadow: 0 8px 32px rgba(26,82,48,0.09);
+    }
+    .project-number {
+      font-size: 0.75rem; font-weight: 700; color: var(--accent);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .project-card h3 {
+      font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;
+    }
+    .project-type {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .project-desc { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+    .project-highlights {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .highlight {
+      background: rgba(26,82,48,0.06);
+      border: 1px solid rgba(26,82,48,0.18);
+      border-radius: 8px; padding: 12px 14px;
+    }
+    .highlight-val {
+      font-size: 1.2rem; font-weight: 800; color: var(--accent); line-height: 1;
+    }
+    .highlight-label { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-badge {
+      font-size: 0.78rem; font-weight: 600;
+      background: rgba(26,82,48,0.09);
+      color: #1a5230;
+      border: 1px solid rgba(26,82,48,0.22);
+      padding: 4px 12px; border-radius: 20px;
+    }
+    .project-num-large {
+      font-size: 5rem; font-weight: 900; line-height: 1;
+      color: rgba(26,82,48,0.09);
+      user-select: none; white-space: nowrap;
+    }
+    /* ── Contact ── */
+    #contact { text-align: center; padding-bottom: 100px; }
+    .contact-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 56px 40px;
+      max-width: 640px; margin: 0 auto;
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 32px; }
+    .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 28px 5%;
+      color: var(--muted); font-size: 0.82rem;
+    }
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid var(--border); }
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-num-large { display: none; }
+      .nav-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Jarvis <span>Sittel</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Data Analyst &amp; ML Practitioner</span>
+      <h1>Hi, I'm <span class="name-accent">Jarvis Sittel</span>.<br>I turn data into decisions.</h1>
+      <p class="hero-subtitle">
+        Early-career data analyst with hands-on experience in machine learning,
+        time-series forecasting, and sports analytics. I build models that tell real stories.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Projects</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-label">About Me</span>
+      <h2>A little background <span class="line"></span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a data analyst with a passion for using data to illuminate patterns that matter
+          — whether that's forecasting how inflation will erode American wages over the next
+          two decades or identifying what truly drives a win on an NBA court.
+        </p>
+        <p>
+          My toolkit spans the full analytical pipeline: from data wrangling and EDA in
+          Python to building machine learning and deep learning models, visualizing results,
+          and translating findings into clear, actionable narratives.
+        </p>
+        <p>
+          I'm especially drawn to projects where the stakes are real — economic policy,
+          social impact, and the kind of insights that can influence decisions at scale.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">13K+</div>
+          <div class="stat-label">Records analyzed in NBA project</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">96%</div>
+          <div class="stat-label">Model accuracy achieved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">45 yrs</div>
+          <div class="stat-label">Historical economic data modeled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20 yr</div>
+          <div class="stat-label">Forecast horizon on LSTM project</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider" />
+  <!-- SKILLS -->
+  <div id="skills">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label">Toolkit</span>
+        <h2>Skills &amp; Technologies <span class="line"></span></h2>
+        <p class="section-desc">The tools I reach for when working with data — from raw ingestion to model deployment and visualization.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Python</h3>
+          <div class="skill-tags">
+            <span class="tag">pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Keras</span>
+            <span class="tag">seaborn</span>
+            <span class="tag">matplotlib</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>SQL</h3>
+          <div class="skill-tags">
+            <span class="tag">Querying</span>
+            <span class="tag">Aggregations</span>
+            <span class="tag">Joins</span>
+            <span class="tag">Window Functions</span>
+            <span class="tag">Data Modeling</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Visualization</h3>
+          <div class="skill-tags">
+            <span class="tag">Tableau</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">matplotlib</span>
+            <span class="tag">seaborn</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Machine Learning</h3>
+          <div class="skill-tags">
+            <span class="tag">Random Forest</span>
+            <span class="tag">Logistic Regression</span>
+            <span class="tag">LSTM / RNN</span>
+            <span class="tag">Feature Engineering</span>
+            <span class="tag">Cross-Validation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Spreadsheets</h3>
+          <div class="skill-tags">
+            <span class="tag">Excel</span>
+            <span class="tag">Google Sheets</span>
+            <span class="tag">Pivot Tables</span>
+            <span class="tag">Advanced Formulas</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Analysis</h3>
+          <div class="skill-tags">
+            <span class="tag">EDA</span>
+            <span class="tag">Time Series</span>
+            <span class="tag">Statistical Modeling</span>
+            <span class="tag">Data Cleaning</span>
+            <span class="tag">Forecasting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-label">Work</span>
+      <h2>Featured Projects <span class="line"></span></h2>
+      <p class="section-desc">A selection of analytical and machine learning projects spanning economics, deep learning, and sports analytics.</p>
+    </div>
+    <div class="projects-list">
+      <!-- PROJECT 1: CPI / Median Income -->
+      <div class="project-card">
+        <div>
+          <div class="project-number">Project 01</div>
+          <h3>Predicting the Erosion of American Wages</h3>
+          <div class="project-type">Economic Forecasting · Deep Learning · Time Series</div>
+          <p class="project-desc">
+            As inflation consistently outpaces wage growth, middle and lower-income Americans face a slow
+            but accelerating loss of purchasing power. This project constructs a novel ratio of the U.S.
+            Consumer Price Index (FRED) to median household income (U.S. Census Bureau), then deploys an
+            <strong>LSTM encoder-decoder neural network</strong> to forecast how that ratio will evolve over
+            the next 20 years. The model predicts an approximate <strong>12–13% further decline</strong>
+            in real buying power by 2045 — findings with direct relevance for policymakers,
+            the Federal Reserve, and financial planners.
+          </p>
+          <div class="project-highlights">
+            <div class="highlight">
+              <div class="highlight-val">~13%</div>
+              <div class="highlight-label">Forecasted decline in buying power over 20 years</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-val">45 yrs</div>
+              <div class="highlight-label">Historical data (1980–2025)</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-val">LSTM</div>
+              <div class="highlight-label">Encoder-decoder architecture with iterative forecasting</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-val">&lt;1%</div>
+              <div class="highlight-label">Training loss (MSE) across most epochs</div>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="project-badge">Python</span>
+            <span class="project-badge">TensorFlow / Keras</span>
+            <span class="project-badge">pandas</span>
+            <span class="project-badge">NumPy</span>
+            <span class="project-badge">scikit-learn</span>
+            <span class="project-badge">matplotlib</span>
+            <span class="project-badge">FRED Data</span>
+            <span class="project-badge">U.S. Census Bureau</span>
+          </div>
+        </div>
+        <div class="project-num-large">01</div>
+      </div>
+      <!-- PROJECT 2: NBA -->
+      <div class="project-card">
+        <div>
+          <div class="project-number">Project 02</div>
+          <h3>NBA Game Outcome Prediction via Four Factors</h3>
+          <div class="project-type">Sports Analytics · Classification · Feature Importance</div>
+          <p class="project-desc">
+            Using a dataset of over 13,000 NBA game records, this project investigates whether
+            advanced basketball efficiency metrics — rooted in Dean Oliver's "Four Factors" framework
+            (shooting, turnovers, rebounding, free throw rate) — can reliably predict game outcomes.
+            Two models were benchmarked: a <strong>Random Forest classifier</strong> and a
+            <strong>Logistic Regression pipeline</strong>. Logistic Regression achieved
+            <strong>96.1% accuracy</strong> with strong precision and recall across both classes.
+            Feature importance analysis revealed that <strong>defensive eFG%</strong> is the single
+            most predictive variable — a finding consistent with modern NBA coaching philosophy.
+          </p>
+          <div class="project-highlights">
+            <div class="highlight">
+              <div class="highlight-val">96.1%</div>
+              <div class="highlight-label">Logistic Regression test accuracy</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-val">89.2%</div>
+              <div class="highlight-label">Random Forest test accuracy</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-val">13,186</div>
+              <div class="highlight-label">Game records analyzed</div>
+            </div>
+            <div class="highlight">
+              <div class="highlight-val">eFG%</div>
+              <div class="highlight-label">Top predictor (both models)</div>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="project-badge">Python</span>
+            <span class="project-badge">scikit-learn</span>
+            <span class="project-badge">pandas</span>
+            <span class="project-badge">seaborn</span>
+            <span class="project-badge">matplotlib</span>
+            <span class="project-badge">Random Forest</span>
+            <span class="project-badge">Logistic Regression</span>
+            <span class="project-badge">5-Fold Cross-Validation</span>
+          </div>
+        </div>
+        <div class="project-num-large">02</div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-card">
+      <div class="section-label" style="display:block; margin-bottom:12px;">Contact</div>
+      <h2 style="margin-bottom:16px;">Let's work together</h2>
+      <p>
+        I'm open to data analyst roles, internships, and collaborative projects.
+        Whether you have a question about my work or just want to connect, feel free to reach out.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:jarvis.sittel.812@gmail.com" class="btn btn-primary">
+          ✉️ &nbsp;Email Me
+        </a>
+        <a href="https://github.com/JarSittel" target="_blank" rel="noopener" class="btn btn-outline">
+          GitHub →
+        </a>
+        <a href="https://www.linkedin.com/in/jarvis-sittel-lapuyade-93610620b/" target="_blank" rel="noopener" class="btn btn-outline">
+          LinkedIn →
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Jarvis Sittel · Built for GitHub Pages</p>
+  </footer>
+</body>
+</html>
